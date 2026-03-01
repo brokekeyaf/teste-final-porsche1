@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador Exclusive | Porsche</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="configurar-agora.css">
+</head>
+<body>
+
+    <section class="preview-section">
+        <h1>PORSCHE</h1>
+        <img id="porsche-render" src="../assets/images/images/porsche-preto.png" alt="Porsche 911">
+    </section>
+
+    <section class="controls-section">
+        <p class="label">Configurador Pessoal</p>
+        <h2 class="car-name">911 GT3 RS</h2>
+        <p class="price">R$ 1.920.000</p>
+
+        <p class="label">Cores Externas</p>
+        <div class="color-grid">
+            <div class="color-option black active" onclick="updateCar('preto', this)"></div>
+            <div class="color-option red" onclick="updateCar('vermelho', this)"></div>
+            <div class="color-option silver" onclick="updateCar('prata', this)"></div>
+        </div>
+
+        <button class="btn-finish">Solicitar Reserva</button>
+        <a href="../index.html" class="back-link">← Voltar para a página inicial</a>
+    </section>
+
+    <script>
+        function updateCar(color, element) {
+            const carImg = document.getElementById('porsche-render');
+            carImg.style.opacity = "0";
+            setTimeout(() => {
+                carImg.src = `assets/images/porsche-${color}.png`;
+                carImg.style.opacity = "1";
+            }, 300);
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+    <script src="configurar-agora.js"></script>
+</body>
+</html>
